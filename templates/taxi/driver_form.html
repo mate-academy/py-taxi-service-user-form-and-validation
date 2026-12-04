@@ -1,13 +1,12 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block content %}
-<h1>Delete driver</h1>
+  <h1>{% if object %}Update license{% else %}Create driver{% endif %}</h1>
 
-<p>Are you sure you want to delete the driver: {{ driver.username }}?</p>
-
-<form action="" method="post">
-  {% csrf_token %}
-  <input type="submit" value="Yes, delete" class="btn btn-danger">
-  <a href="{{ request.META.HTTP_REFERER|default:'/drivers/' }}" class="btn btn-secondary">Cancel</a>
-</form>
+  <form action="" method="post" novalidate>
+    {% csrf_token %}
+    {{ form|crispy }}
+    <input type="submit" value="Submit" class="btn btn-primary">
+  </form>
 {% endblock %}
