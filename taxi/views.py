@@ -1,10 +1,11 @@
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from .forms import CarForm, DriverLicenseUpdateForm
+from .forms import CarForm, DriverCreationForm, DriverLicenseUpdateForm
 from .models import Driver, Car, Manufacturer
 
 
@@ -64,7 +65,7 @@ class CarDetailView(LoginRequiredMixin, generic.DetailView):
 
     def post(self, request, *args, **kwargs):
         car = self.get_object()
-        if car.drivers.filter(id=self.request.user.id).exists:
+        if car.drivers.filter(id=request.user.id).exists():
             car.drivers.remove(request.user)
         else:
             car.drivers.add(request.user)
@@ -99,8 +100,8 @@ class DriverDetailView(LoginRequiredMixin, generic.DetailView):
 
 
 class DriverCreateView(LoginRequiredMixin, generic.CreateView):
-    model = Driver
-    form_class = DriverLicenseUpdateForm
+    model = get_user_model()
+    form_class = DriverCreationForm
     success_url = reverse_lazy("taxi:driver-list")
 
 

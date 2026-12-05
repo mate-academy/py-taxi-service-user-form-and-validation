@@ -16,11 +16,11 @@
     {% csrf_token %}
     {% if request.user in car.drivers.all %}
       <button type="submit" class="btn btn-danger">
-        Delete me from list of this car
+        Delete me from this car
       </button>
     {% else %}
       <button type="submit" class="btn btn-success">
-        Add me to list of this car
+        Assign me to this car
       </button>
     {% endif %}
   </form>
