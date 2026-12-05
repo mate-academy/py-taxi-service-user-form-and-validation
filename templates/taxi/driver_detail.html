@@ -8,10 +8,10 @@
   <p><strong>First name:</strong> {{ driver.first_name }}</p>
   <p><strong>Last name:</strong> {{ driver.last_name }}</p>
   <p><strong>License number:</strong> {{ driver.license_number }}
-    <a href="{% url 'taxi:driver-update' %}" class="btn btn-primary">
+    <a href="{% url 'taxi:driver-update' pk=driver.id %}" class="btn btn-primary">
       Update
     </a>
-    <a href="{% url 'taxi:driver-delete' %}" class="btn btn-danger">
+    <a href="{% url 'taxi:driver-delete' pk=driver.id %}" class="btn btn-danger">
       Delete
     </a>
   </p>
