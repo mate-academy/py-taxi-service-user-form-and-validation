@@ -6,6 +6,8 @@
     {% csrf_token %}
 
     <input type="submit" value="Yes" class="btn btn-danger">
-    <input type="submit" value="Cancel" class="btn btn-cancel">
+    <a href="{% url 'taxi:driver-detail' pk=driver.id %}" class="btn btn-secondary link-to-page">
+      Cancel
+    </a>
   </form>
 {% endblock %}
