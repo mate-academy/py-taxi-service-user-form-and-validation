@@ -4,7 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.core.validators import RegexValidator
 from django.forms.widgets import CheckboxSelectMultiple
 
-from .models import Driver, Car
+from .models import Car
 
 
 class DriverLicenseUpdateForm(forms.ModelForm):
