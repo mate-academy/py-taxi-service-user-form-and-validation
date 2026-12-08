@@ -13,6 +13,8 @@ from .views import (
     ManufacturerCreateView,
     ManufacturerUpdateView,
     ManufacturerDeleteView,
+    DriverCreateView,
+    DriverLicenseUpdateView, toggle_car_driver,
 )
 
 urlpatterns = [
@@ -45,6 +47,17 @@ urlpatterns = [
     path("drivers/", DriverListView.as_view(), name="driver-list"),
     path(
         "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"
+    ),
+    path(
+        "drivers-license/<int:pk>/update/",
+        DriverLicenseUpdateView.as_view(),
+        name="driver-license"
+    ),
+    path("drivers/create/", DriverCreateView.as_view(), name="driver-create"),
+    path(
+        "cars/<int:pk>/toggle-driver/",
+        toggle_car_driver,
+        name="car-toggle-driver"
     ),
 ]
 
