@@ -50,6 +50,7 @@ urlpatterns = [
     ),
     path("drivers/create/", DriverCreateView.as_view(), name="driver-create"),
     path("drivers-delete/<int:pk>/", DriverDeleteView.as_view(), name="driver-delete"),
+    path("license-update", )
 ]
 
 app_name = "taxi"
