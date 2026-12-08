@@ -5,9 +5,12 @@ from .models import Driver
 
 
 class DriverLicenseUpdateForm(forms.ModelForm):
-    license_plate = forms.CharField(
-        validators=[RegexValidator(r"^[A-Z]{2}\d{4}[A-Z]{2}$")]
+    license_number = forms.CharField(
+        validators=[RegexValidator(r"^[A-Z]{3}\d{5}$")]
     )
 
     class Meta:
         model = Driver
+        license = {
+            "driver_license_number": forms.CharField()
+        }
