@@ -11,6 +11,4 @@ class DriverLicenseUpdateForm(forms.ModelForm):
 
     class Meta:
         model = Driver
-        license = {
-            "driver_license_number": forms.CharField()
-        }
+        field = ("license_number",)
