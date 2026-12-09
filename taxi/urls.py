@@ -14,7 +14,9 @@ from .views import (
     ManufacturerUpdateView,
     ManufacturerDeleteView,
     DriverCreateView,
-    DriverLicenseUpdateView, toggle_car_driver,
+    DriverLicenseUpdateView,
+    toggle_car_driver,
+    DriverDeleteView,
 )
 
 urlpatterns = [
@@ -59,6 +61,10 @@ urlpatterns = [
         toggle_car_driver,
         name="car-toggle-driver"
     ),
+    path(
+        "drivers/<int:pk>/delete/",
+        DriverDeleteView.as_view(),
+        name="driver-delete"),
 ]
 
 app_name = "taxi"
