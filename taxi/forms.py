@@ -38,7 +38,7 @@ class DriverCreationForm(UserCreationForm):
         )
 
 
-class DriverLicenseUpdateForm(UserChangeForm):
+class DriverLicenseUpdateForm(forms.ModelForm):
     def clean_license_number(self):
         license_number = self.cleaned_data.get("license_number")
         license_number = validate_license_number(license_number)
