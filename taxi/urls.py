@@ -53,7 +53,7 @@ urlpatterns = [
     path(
         "drivers-license/<int:pk>/update/",
         DriverLicenseUpdateView.as_view(),
-        name="driver-license"
+        name="driver-update"
     ),
     path("drivers/create/", DriverCreateView.as_view(), name="driver-create"),
     path(

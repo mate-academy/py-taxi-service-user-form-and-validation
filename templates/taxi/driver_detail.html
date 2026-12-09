@@ -11,7 +11,7 @@
   <p><strong>Is staff:</strong> {{ driver.is_staff }}</p>
 
   <div class="ml-3">
-    <a href="{% url 'taxi:driver-license' pk=driver.pk %}" class="btn btn-secondary"> Update license
+    <a href="{% url 'taxi:driver-update' pk=driver.pk %}" class="btn btn-secondary"> Update license
     </a>
 
     <a href="{% url 'taxi:driver-delete' pk=driver.pk %}" class="btn btn-danger">
