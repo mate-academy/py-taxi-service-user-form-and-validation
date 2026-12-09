@@ -11,4 +11,4 @@ class DriverLicenseUpdateForm(forms.ModelForm):
 
     class Meta:
         model = Driver
-        field = ("license_number",)
+        fields = ("license_number",)
