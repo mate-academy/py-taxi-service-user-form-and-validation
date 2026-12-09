@@ -15,6 +15,7 @@ from .views import (
     ManufacturerCreateView,
     ManufacturerUpdateView,
     ManufacturerDeleteView,
+    DriverLicenseUpdateView
 )
 
 urlpatterns = [
@@ -50,7 +51,7 @@ urlpatterns = [
     ),
     path("drivers/create/", DriverCreateView.as_view(), name="driver-create"),
     path("drivers-delete/<int:pk>/", DriverDeleteView.as_view(), name="driver-delete"),
-    path("license-update", )
+    path("license-update", DriverLicenseUpdateView.as_view()),
 ]
 
 app_name = "taxi"
