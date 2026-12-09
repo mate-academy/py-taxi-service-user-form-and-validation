@@ -24,5 +24,5 @@
     {% endfor %}
   </div>
   <a href="{% url "taxi:license-update" %}">Update License</a>
-  <a href="{% url "taxi:driver-delete" %}">Delete Driver</a>
+  <a href="{% url "taxi:driver-delete" driver.pk %}">Delete Driver</a>
 {% endblock %}
