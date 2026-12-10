@@ -23,4 +23,11 @@
       <p>No cars!</p>
     {% endfor %}
   </div>
+
+  <div class="driver-detail-buttons">
+    <a href="{% url 'taxi:driver-update' driver.id %}"
+       class="btn btn-secondary">Update</a>
+    <a href="{% url 'taxi:driver-delete' driver.id %}"
+       class="btn btn-danger">Delete</a>
+  </div>
 {% endblock %}
