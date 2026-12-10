@@ -15,7 +15,7 @@ from .forms import DriverCreationForm, DriverLicenseUpdateForm, CarCreationForm
 def index(request):
     """View function for the home page of the site."""
 
-    num_drivers = get_user_model()
+    num_drivers = Driver.objects.count()
     num_cars = Car.objects.count()
     num_manufacturers = Manufacturer.objects.count()
 

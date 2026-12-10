@@ -1,9 +1,12 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from string import ascii_uppercase, digits
 
-from taxi.models import Driver, Car
+from taxi.models import Car
+
+User = get_user_model()
 
 
 def validate_license_number(value):
@@ -29,7 +32,7 @@ class DriverCreationForm(UserCreationForm):
     license_number = forms.CharField(validators=[validate_license_number])
 
     class Meta(UserCreationForm.Meta):
-        model = Driver
+        model = User
         fields = UserCreationForm.Meta.fields + (
             "license_number",
             "first_name",
@@ -41,7 +44,7 @@ class DriverLicenseUpdateForm(UserChangeForm):
     license_number = forms.CharField(validators=[validate_license_number])
 
     class Meta(UserChangeForm.Meta):
-        model = Driver
+        model = User
         fields = ("license_number",)
 
 
