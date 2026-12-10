@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render
@@ -14,7 +15,7 @@ from .forms import DriverCreationForm, DriverLicenseUpdateForm, CarCreationForm
 def index(request):
     """View function for the home page of the site."""
 
-    num_drivers = Driver.objects.count()
+    num_drivers = get_user_model()
     num_cars = Car.objects.count()
     num_manufacturers = Manufacturer.objects.count()
 
