@@ -4,6 +4,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.views.decorators.http import require_POST
 
 from .forms import DriverCreationForm, CarForm, DriverLicenseUpdateForm
 from .models import Car, Manufacturer
@@ -31,6 +32,7 @@ def index(request):
 
 
 @login_required
+@require_POST
 def toggle_car_driver(request, pk):
     car = get_object_or_404(Car, pk=pk)
     if request.user in car.drivers.all():

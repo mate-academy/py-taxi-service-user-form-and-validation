@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
@@ -11,11 +13,11 @@ def validate_license_number(license_number):
         raise ValidationError("license_number must be set")
     if len(license_number) != 8:
         raise ValidationError("Ensure the license number is 8 characters long")
-    elif not (license_number[:3].isalpha() and license_number[:3].isupper()):
+    elif not re.fullmatch(r"[A-Z]{3}", license_number[:3]):
         raise ValidationError(
             "Ensure first 3 characters are uppercase letters"
         )
-    elif not license_number[3:].isdigit():
+    elif not re.fullmatch(r"[0-9]{5}", license_number[3:]):
         raise ValidationError("Ensure last 5 characters are digits")
     return license_number
 
