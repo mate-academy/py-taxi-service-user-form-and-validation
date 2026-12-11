@@ -1,6 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
@@ -27,6 +27,13 @@ def index(request):
     }
 
     return render(request, "taxi/index.html", context=context)
+
+
+def get_success_url(self):
+    return reverse(
+        "library:book-detail",
+        kwargs={"pk": self.object.pk},
+    )
 
 
 class ManufacturerListView(LoginRequiredMixin, generic.ListView):
@@ -103,4 +110,4 @@ class DriverDeleteView(LoginRequiredMixin, generic.DeleteView):
 
 class DriverLicenseUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Driver
-    fields = DriverLicenseUpdateForm
+    form_class = DriverLicenseUpdateForm
