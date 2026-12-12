@@ -9,7 +9,7 @@ from taxi.models import Car
 
 
 def validate_license_number(license_number):
-    if not fullmatch(r"^[A-Z]{3}[0-9]{5}$", license_number):
+    if not fullmatch(r"[A-Z]{3}[0-9]{5}", license_number):
         raise ValidationError(
             "License number must consist of 3 uppercase letters "
             "followed by 5 digits"
