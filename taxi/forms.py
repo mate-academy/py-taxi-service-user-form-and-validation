@@ -1,5 +1,6 @@
 import django.forms as forms
 from django.core.validators import RegexValidator
+from django.contrib.auth.forms import UserCreationForm
 
 from .models import Driver
 
@@ -12,3 +13,7 @@ class DriverLicenseUpdateForm(forms.ModelForm):
     class Meta:
         model = Driver
         fields = ("license_number",)
+
+
+class DriverCreateForm(UserCreationForm):
+    pass
