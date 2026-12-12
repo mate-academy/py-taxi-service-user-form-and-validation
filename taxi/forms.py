@@ -1,4 +1,6 @@
 import django.forms as forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import User
 from django.core.validators import RegexValidator
 from django.contrib.auth.forms import UserCreationForm
 
@@ -16,6 +18,10 @@ class DriverLicenseUpdateForm(forms.ModelForm):
 
 
 class DriverCreateForm(UserCreationForm):
-    license_plate = forms.CharField(
-        validators=[RegexValidator(r"^[A-Z]{2}\d{4}[A-Z]{2}$")]
+    license_number = forms.CharField(
+        validators=[RegexValidator(r"^[A-Z]{3}\d{5}$")]
     )
+
+    class Meta:
+        model = get_user_model()
+        fields = ("username", "email", "", "")
