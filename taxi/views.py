@@ -62,6 +62,14 @@ class CarListView(LoginRequiredMixin, generic.ListView):
 class CarDetailView(LoginRequiredMixin, generic.DetailView):
     model = Car
 
+    def post(self, request, *args, **kwargs):
+        action = request.POST.get("action")
+        obj = self.get_object()
+        if action == "create":
+            obj.add(request.user)
+        elif action == "delete":
+            obj.remove(request.user)
+
 
 class CarCreateView(LoginRequiredMixin, generic.CreateView):
     model = Car
