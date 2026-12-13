@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.core.validators import RegexValidator
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import Driver
+from .models import Driver, Car
 
 
 class DriverLicenseUpdateForm(forms.ModelForm):
@@ -24,3 +24,12 @@ class DriverCreateForm(UserCreationForm):
     class Meta:
         model = get_user_model()
         fields = ("username", "email", "license_number", "first_name", "last_name")
+
+
+class CarCreateForm(forms.ModelForm):
+    widgets = {
+        "drivers": forms.CheckboxSelectMultiple,
+    }
+
+    class Meta:
+        model = Car
