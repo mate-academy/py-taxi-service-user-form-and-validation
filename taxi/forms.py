@@ -27,9 +27,10 @@ class DriverCreateForm(UserCreationForm):
 
 
 class CarCreateForm(forms.ModelForm):
-    widgets = {
-        "drivers": forms.CheckboxSelectMultiple,
-    }
 
     class Meta:
         model = Car
+        fields = "__all__"
+        widgets = {
+            "drivers": forms.CheckboxSelectMultiple,
+        }
