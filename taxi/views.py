@@ -3,6 +3,7 @@ from django.shortcuts import render
 from django.urls import reverse_lazy, reverse
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import redirect
 
 from .models import Driver, Car, Manufacturer
 from .forms import DriverLicenseUpdateForm, DriverCreateForm, CarCreateForm
@@ -69,6 +70,7 @@ class CarDetailView(LoginRequiredMixin, generic.DetailView):
             obj.drivers.add(request.user)
         elif action == "delete":
             obj.drivers.remove(request.user)
+        return redirect("app:detail-view", pk=obj.pk)
 
 
 class CarCreateView(LoginRequiredMixin, generic.CreateView):
