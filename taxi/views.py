@@ -66,9 +66,9 @@ class CarDetailView(LoginRequiredMixin, generic.DetailView):
         action = request.POST.get("action")
         obj = self.get_object()
         if action == "create":
-            obj.add(request.user)
+            obj.drivers.add(request.user)
         elif action == "delete":
-            obj.remove(request.user)
+            obj.drivers.remove(request.user)
 
 
 class CarCreateView(LoginRequiredMixin, generic.CreateView):
