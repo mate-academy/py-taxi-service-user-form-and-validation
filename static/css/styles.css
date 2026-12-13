@@ -6,3 +6,10 @@ body {
     float: right;
     margin: 0 2px 0 2px;
 }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+

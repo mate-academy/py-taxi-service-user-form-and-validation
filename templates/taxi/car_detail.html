@@ -16,12 +16,12 @@
   {% if user in car.drivers.all %}
     <form method="post">
       {% csrf_token %}
-      <button type="submit" name="action" value="delete">Delete me from this car</button>
+      <button type="submit" class="toolbar" name="action" value="delete">Delete me from this car</button>
     </form>
   {% else %}
     <form method="post">
       {% csrf_token %}
-      <button type="submit" name="action" value="create">Assign me to this car</button>
+      <button type="submit" class="toolbar" name="action" value="create">Assign me to this car</button>
     </form>
   {% endif %}
   <hr>
