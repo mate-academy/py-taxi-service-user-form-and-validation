@@ -1,6 +1,5 @@
 import django.forms as forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import User
 from django.core.validators import RegexValidator
 from django.contrib.auth.forms import UserCreationForm
 
@@ -24,4 +23,4 @@ class DriverCreateForm(UserCreationForm):
 
     class Meta:
         model = get_user_model()
-        fields = ("username", "email", "license_number", "first_name", "last_name", "password1", "password2")
+        fields = ("username", "email", "license_number", "first_name", "last_name")
