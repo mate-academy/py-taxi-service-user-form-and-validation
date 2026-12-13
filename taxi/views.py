@@ -70,7 +70,7 @@ class CarDetailView(LoginRequiredMixin, generic.DetailView):
             obj.drivers.add(request.user)
         elif action == "delete":
             obj.drivers.remove(request.user)
-        return redirect("app:detail-view", pk=obj.pk)
+        return redirect("taxi:car-detail", pk=obj.pk)
 
 
 class CarCreateView(LoginRequiredMixin, generic.CreateView):
