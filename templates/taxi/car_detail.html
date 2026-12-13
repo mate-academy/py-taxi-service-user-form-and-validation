@@ -21,10 +21,10 @@
   </ul>
   <form method="post">
     {% csrf_token %}
-    <button type="submit" name="action" value="[дія]">Assign me to this car</button>
+    <button type="submit" name="action" value="create">Assign me to this car</button>
   </form>
   <form method="post">
     {% csrf_token %}
-    <button type="submit" name="action" value="[дія]">Delete me from this car</button>
+    <button type="submit" name="action" value="delete">Delete me from this car</button>
   </form>
 {% endblock %}
