@@ -26,10 +26,15 @@
       </form>
     {% endif %}
   </div>
-  <hr>
+
   <ul>
     {% for driver in car.drivers.all %}
-      <li>{{ driver.username }} ({{ driver.first_name }} {{ driver.last_name }})</li>
+      <hr>
+      <div>
+        <p><b>Username:</b> {{ driver.username }}</p>
+        <p><b>Full name:</b> {{ driver.first_name }} {{ driver.last_name }}</p>
+        <p><b>License number:</b> {{ driver.license_number }}</p>
+      </div>
     {% endfor %}
   </ul>
 {% endblock %}
