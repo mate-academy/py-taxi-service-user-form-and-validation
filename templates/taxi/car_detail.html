@@ -19,7 +19,7 @@
       <li>{{ driver.username }} ({{ driver.first_name }} {{ driver.last_name }})</li>
     {% endfor %}
   </ul>
-  <form method="post" action="{% url 'taxi:assign_or_delete_user_from_car' pk=car.id %}">
+  <form method="post" action="{% url 'taxi:assign-or-delete-user-from-car' pk=car.id %}">
     {% csrf_token %}
     {% if user in car.drivers.all %}
       <button type="submit" class="btn btn-danger">Delete me from this car</button>

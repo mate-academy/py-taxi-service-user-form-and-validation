@@ -49,7 +49,7 @@ urlpatterns = [
     path("drivers/", DriverListView.as_view(), name="driver-list"),
     path(
         "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"),
-    path("drivers/form/", DriverCreateView.as_view(), name="driver-update"),
+    path("drivers/form/", DriverCreateView.as_view(), name="driver-create"),
     path(
         "drivers/<int:pk>/update/",
         DriverUpdateView.as_view(),
@@ -61,7 +61,7 @@ urlpatterns = [
     path(
         "cars/<int:pk>/toggle-assign/",
         assign_or_delete_user_from_car,
-        name="assign_or_delete_user_from_car"),
+        name="assign-or-delete-user-from-car"),
 
 ]
 

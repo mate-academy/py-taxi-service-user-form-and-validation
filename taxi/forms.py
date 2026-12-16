@@ -3,12 +3,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django import forms
 
-from taxi.models import Driver, Car
+from taxi.models import Car
 
 
 class DriverCreateForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
-        model = Driver
+        model = get_user_model()
         fields = (UserCreationForm.Meta.fields
                   + ("license_number", "first_name", "last_name", "is_staff"))
 
@@ -34,7 +34,7 @@ class DriverCreateForm(UserCreationForm):
 class DriverLicenseUpdateForm(forms.ModelForm):
     class Meta:
         fields = ("license_number",)
-        model = Driver
+        model = get_user_model()
 
     def clean_license_number(self):
         license_number = self.cleaned_data["license_number"]
