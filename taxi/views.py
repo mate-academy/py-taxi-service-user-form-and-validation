@@ -7,12 +7,13 @@ from django.urls import reverse_lazy
 from django.views import generic
 
 from taxi.forms import CarForm, DriverCreationForm, DriverLicenseUpdateForm
-from taxi.models import Car, Driver, Manufacturer
+from taxi.models import Car, Manufacturer
 
 
 @login_required
 def index(request):
-    num_drivers = Driver.objects.count()
+    user_model = get_user_model()
+    num_drivers = user_model.objects.count()
     num_cars = Car.objects.count()
     num_manufacturers = Manufacturer.objects.count()
 
@@ -81,12 +82,12 @@ class CarDeleteView(LoginRequiredMixin, generic.DeleteView):
 
 
 class DriverListView(LoginRequiredMixin, generic.ListView):
-    model = Driver
+    model = get_user_model()
     paginate_by = 5
 
 
 class DriverDetailView(LoginRequiredMixin, generic.DetailView):
-    model = Driver
+    model = get_user_model()
 
 
 class DriverCreateView(LoginRequiredMixin, generic.CreateView):
