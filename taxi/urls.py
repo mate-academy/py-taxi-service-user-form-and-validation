@@ -2,13 +2,17 @@ from django.urls import path
 
 from .views import (
     index,
+    assign_or_delete_user_from_car,
     CarListView,
     CarDetailView,
     CarCreateView,
     CarUpdateView,
     CarDeleteView,
     DriverListView,
+    DriverCreateView,
     DriverDetailView,
+    DriverUpdateView,
+    DriverDeleteView,
     ManufacturerListView,
     ManufacturerCreateView,
     ManufacturerUpdateView,
@@ -44,8 +48,21 @@ urlpatterns = [
     path("cars/<int:pk>/delete/", CarDeleteView.as_view(), name="car-delete"),
     path("drivers/", DriverListView.as_view(), name="driver-list"),
     path(
-        "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"
-    ),
+        "drivers/<int:pk>/", DriverDetailView.as_view(), name="driver-detail"),
+    path("drivers/form/", DriverCreateView.as_view(), name="driver-create"),
+    path(
+        "drivers/<int:pk>/update/",
+        DriverUpdateView.as_view(),
+        name="driver-update"),
+    path(
+        "drivers/<int:pk>/delete/",
+        DriverDeleteView.as_view(),
+        name="driver-delete"),
+    path(
+        "cars/<int:pk>/toggle-assign/",
+        assign_or_delete_user_from_car,
+        name="assign-or-delete-user-from-car"),
+
 ]
 
 app_name = "taxi"
