@@ -9,3 +9,5 @@ venv/
 db.sqlite3
 *.sqlite
 *.db3
+*.sqlite3
+*.db
