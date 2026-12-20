@@ -5,8 +5,12 @@ from django.core.validators import RegexValidator
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Submit
 
-from .models import Driver, Car, Manufacturer
+from django.contrib.auth import get_user_model
 
+from .models import Car, Manufacturer
+
+
+User = get_user_model()
 
 license_number_validator = RegexValidator(
     regex=r"\A[A-Z]{3}[0-9]{5}\Z",
@@ -19,7 +23,7 @@ license_number_validator = RegexValidator(
 
 class CarForm(forms.ModelForm):
     drivers = forms.ModelMultipleChoiceField(
-        queryset=Driver.objects.all(),
+        queryset=User.objects.all(),
         widget=forms.CheckboxSelectMultiple,
         required=False,
     )
@@ -58,7 +62,7 @@ class DriverCreationForm(UserCreationForm):
     )
 
     class Meta(UserCreationForm.Meta):
-        model = Driver
+        model = User
         fields = ("username", "license_number")
 
     def __init__(self, *args, **kwargs):
@@ -81,7 +85,7 @@ class DriverLicenseUpdateForm(forms.ModelForm):
     )
 
     class Meta:
-        model = Driver
+        model = User
         fields = ("license_number",)
 
     def __init__(self, *args, **kwargs):
