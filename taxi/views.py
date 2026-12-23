@@ -1,10 +1,9 @@
-from django.http import HttpRequest, HttpResponse
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
-from django.views.decorators.http import require_POST
 
 from .models import Driver, Car, Manufacturer
 from .forms import (
@@ -84,19 +83,6 @@ class CarUpdateView(LoginRequiredMixin, generic.UpdateView):
 class CarDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Car
     success_url = reverse_lazy("taxi:car-list")
-
-
-@login_required
-def assign_driver_to_car(request: HttpRequest, pk: int) -> HttpResponse:
-    car = get_object_or_404(Car, pk=pk)
-    driver = request.user
-
-    if car in driver.cars.all():
-        driver.cars.remove(car)
-    else:
-        driver.cars.add(car)
-
-    return redirect("taxi:car-detail", pk=car.pk)
 
 
 class DriverListView(LoginRequiredMixin, generic.ListView):

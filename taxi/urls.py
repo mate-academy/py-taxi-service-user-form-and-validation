@@ -1,3 +1,4 @@
+
 from django.urls import path
 
 from .views import (
@@ -94,7 +95,7 @@ urlpatterns = [
         name="driver-delete",
     ),
     path(
-        "drivers/update/",
+        "drivers/<int:pk>/update/",
         DriverUpdateView.as_view(),
         name="driver-update",
     ),
