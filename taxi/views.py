@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -79,6 +79,18 @@ class CarUpdateView(LoginRequiredMixin, generic.UpdateView):
 class CarDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Car
     success_url = reverse_lazy("taxi:car-list")
+
+
+class CarAssignDriverView(LoginRequiredMixin, generic.View):
+    def post(self, request, pk):
+        get_object_or_404(Car, pk=pk).drivers.add(request.user)
+        return redirect("taxi:car-detail", pk=pk)
+
+
+class CarRemoveDriverView(LoginRequiredMixin, generic.View):
+    def post(self, request, pk):
+        get_object_or_404(Car, pk=pk).drivers.remove(request.user)
+        return redirect("taxi:car-detail", pk=pk)
 
 
 class DriverListView(LoginRequiredMixin, generic.ListView):
