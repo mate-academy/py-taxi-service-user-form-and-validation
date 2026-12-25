@@ -6,5 +6,7 @@
     {% csrf_token %}
 
     <input type="submit" value="Yes" class="btn btn-danger">
+    {% url 'taxi:manufacturer-list' as default_url %}
+    <a href="{{ request.META.HTTP_REFERER|default:default_url }}" class="btn btn-secondary">Cancel</a>
   </form>
 {% endblock %}
