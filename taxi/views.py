@@ -118,4 +118,4 @@ def car_toggle_driver(request, pk: int):
         car.drivers.remove(request.user)
     else:
         car.drivers.add(request.user)
-    return redirect("taxi:driver-list", pk=car.pk)
+    return redirect("taxi:car-detail", pk=car.pk)
