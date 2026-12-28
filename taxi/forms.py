@@ -19,7 +19,7 @@ class DriverLicenseUpdateForm(forms.ModelForm):
 
     class Meta:
         model = get_user_model()
-        fields = "username", "first_name", "last_name", "license_number"
+        fields = "license_number"
 
 
 class DriverCreateForm(UserCreationForm):
