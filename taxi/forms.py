@@ -11,14 +11,14 @@ class DriverLicenseUpdateForm(forms.ModelForm):
     license_number = forms.CharField(
         validators=[
             RegexValidator(
-                regex=r"^[A-Z]{3}[0-9]{5}$",
+                regex=r"^[A-Z]{3}[0-9]{4}$",
                 message="Use three uppercase letters, and four digits.",
             )
         ]
     )
 
     class Meta:
-        model = Driver
+        model = get_user_model()
         fields = "username", "first_name", "last_name", "license_number"
 
 
@@ -27,7 +27,7 @@ class DriverCreateForm(UserCreationForm):
     license_number = forms.CharField(
         validators=[
             RegexValidator(
-                regex=r"^[A-Z]{3}[0-9]{5}$",
+                regex=r"^[A-Z]{3}[0-9]{4}$",
                 message="Use three uppercase letters, and four digits.",
             )
         ]
