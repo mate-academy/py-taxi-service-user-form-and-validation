@@ -19,4 +19,15 @@
       <li>{{ driver.username }} ({{ driver.first_name }} {{ driver.last_name }})</li>
     {% endfor %}
   </ul>
+  {% if user not in car.drivers.all %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="assign-driver">Assign me to this car</button>
+    </form>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="delete-driver">Delete me from this car</button>
+    </form>
+  {% endif %}
 {% endblock %}
