@@ -11,8 +11,8 @@ class DriverLicenseUpdateForm(forms.ModelForm):
     license_number = forms.CharField(
         validators=[
             RegexValidator(
-                regex=r"^[A-Z]{3}[0-9]{4}$",
-                message="Use three uppercase letters, and four digits.",
+                regex=r"^[A-Z]{3}[0-9]{5}$",
+                message="Use three uppercase letters, and five digits.",
             )
         ]
     )
@@ -27,8 +27,8 @@ class DriverCreateForm(UserCreationForm):
     license_number = forms.CharField(
         validators=[
             RegexValidator(
-                regex=r"^[A-Z]{3}[0-9]{4}$",
-                message="Use three uppercase letters, and four digits.",
+                regex=r"^[A-Z]{3}[0-9]{5}$",
+                message="Use three uppercase letters, and five digits.",
             )
         ]
     )
