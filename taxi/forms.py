@@ -35,7 +35,14 @@ class DriverCreateForm(UserCreationForm):
 
     class Meta:
         model = get_user_model()
-        fields = ("username", "first_name", "last_name", "license_number")
+        fields = (
+            "username",
+            "first_name",
+            "last_name",
+            "password1",
+            "password2",
+            "license_number"
+        )
 
 
 class CarCreateForm(forms.ModelForm):
