@@ -16,7 +16,15 @@
   <hr>
   <ul>
     {% for driver in car.drivers.all %}
-      <li>{{ driver.username }} ({{ driver.first_name }} {{ driver.last_name }})</li>
+      <li>
+        {{ driver.username }} ({{ driver.first_name }} {{ driver.last_name }})
+      </li>
     {% endfor %}
   </ul>
+  <div class="text-center mt-5">
+    <form action="{% url 'taxi:car-toggle' car.id %}" method="post">
+      {% csrf_token %}
+      <input type="submit" value="{% if user in car.drivers.all %}Delete me from this car{% else %}Assign me to this car{% endif %}" class="btn {% if user in car.drivers.all %}btn-danger{%else%}btn-success{% endif %}">
+    </form>
+  </div>
 {% endblock %}
