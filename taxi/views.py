@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 from django.http import HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
@@ -106,6 +107,18 @@ class DriverLicenseUpdateView(LoginRequiredMixin, generic.UpdateView):
 class DriverDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = get_user_model()
     success_url = reverse_lazy("taxi:driver-list")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        referrer = self.request.headers.get("Referer")
+        context["cancel_url"] = self.object.get_absolute_url()
+        if referrer and url_has_allowed_host_and_scheme(
+            referrer,
+            allowed_hosts={self.request.get_host()},
+            require_https=self.request.is_secure(),
+        ) and referrer != self.request.build_absolute_uri():
+            context["cancel_url"] = referrer
+        return context
 
 
 @login_required

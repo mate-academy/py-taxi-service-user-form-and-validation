@@ -84,6 +84,29 @@ class DriverViewsTest(TestCase):
             get_user_model().objects.filter(id=driver.id).exists()
         )
 
+    def test_delete_cancel_returns_to_previous_page(self):
+        delete_url = reverse(
+            "taxi:driver-delete", kwargs={"pk": self.user.pk}
+        )
+        previous_url = reverse("taxi:driver-list")
+        response = self.client.get(delete_url, HTTP_REFERER=previous_url)
+        self.assertContains(response, f'href="{previous_url}"')
+
+    def test_delete_cancel_falls_back_to_driver_detail(self):
+        delete_url = reverse(
+            "taxi:driver-delete", kwargs={"pk": self.user.pk}
+        )
+        fallback_url = self.user.get_absolute_url()
+        self.assertContains(
+            self.client.get(delete_url), f'href="{fallback_url}"'
+        )
+        self.assertContains(
+            self.client.get(
+                delete_url, HTTP_REFERER="https://other.example/drivers/"
+            ),
+            f'href="{fallback_url}"',
+        )
+
     def test_create_driver_hashes_password(self):
         response = self.client.post(
             reverse("taxi:driver-create"),
