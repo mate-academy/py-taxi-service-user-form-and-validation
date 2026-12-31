@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import RegexValidator
 from django.urls import reverse
 
 
@@ -15,7 +16,19 @@ class Manufacturer(models.Model):
 
 
 class Driver(AbstractUser):
-    license_number = models.CharField(max_length=255, unique=True)
+    license_number = models.CharField(
+        max_length=255,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r"\A[A-Z]{3}[0-9]{5}\Z",
+                message=(
+                    "License number must contain 3 uppercase letters "
+                    "and 5 digits."
+                ),
+            )
+        ],
+    )
 
     class Meta:
         verbose_name = "driver"
