@@ -1,8 +1,10 @@
 from django.contrib.auth import get_user_model
+from django import forms
 from django.test import TestCase
 from django.urls import reverse
 
-from taxi.forms import DriverLicenseUpdateForm
+from taxi.forms import CarForm, DriverCreationForm, DriverLicenseUpdateForm
+from taxi.models import Car, Manufacturer
 
 
 class ValidLicenseNumberFormTests(TestCase):
@@ -26,6 +28,17 @@ class ValidLicenseNumberFormTests(TestCase):
 
     def test_last_5_characters_should_be_be_digits(self):
         self.assertFalse(self.create_form("TEST2345").is_valid())
+
+    def test_creation_form_validates_license_number(self):
+        data = {
+            "username": "new.driver",
+            "password1": "SecurePass123!",
+            "password2": "SecurePass123!",
+            "license_number": "bad12345",
+        }
+        self.assertFalse(DriverCreationForm(data=data).is_valid())
+        data["license_number"] = "NEW12345"
+        self.assertTrue(DriverCreationForm(data=data).is_valid())
 
 
 class DriverViewsTest(TestCase):
@@ -69,4 +82,41 @@ class DriverViewsTest(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertFalse(
             get_user_model().objects.filter(id=driver.id).exists()
+        )
+
+    def test_create_driver_hashes_password(self):
+        response = self.client.post(
+            reverse("taxi:driver-create"),
+            data={
+                "username": "new.driver",
+                "password1": "SecurePass123!",
+                "password2": "SecurePass123!",
+                "license_number": "NEW12345",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        driver = get_user_model().objects.get(username="new.driver")
+        self.assertTrue(driver.check_password("SecurePass123!"))
+
+    def test_assign_and_remove_current_user_from_car(self):
+        manufacturer = Manufacturer.objects.create(
+            name="Example", country="Ukraine"
+        )
+        car = Car.objects.create(model="Example", manufacturer=manufacturer)
+        url = reverse("taxi:toggle-assign-to-car", kwargs={"pk": car.pk})
+
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertEqual(self.client.post(url).status_code, 302)
+        self.assertTrue(car.drivers.filter(pk=self.user.pk).exists())
+        self.assertContains(
+            self.client.get(reverse("taxi:car-detail", kwargs={"pk": car.pk})),
+            "Delete me from this car",
+        )
+        self.assertEqual(self.client.post(url).status_code, 302)
+        self.assertFalse(car.drivers.filter(pk=self.user.pk).exists())
+
+    def test_car_form_uses_driver_checkboxes(self):
+        self.assertIsInstance(
+            CarForm().fields["drivers"].widget,
+            forms.CheckboxSelectMultiple,
         )
